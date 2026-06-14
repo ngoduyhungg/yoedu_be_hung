@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: yoedu_be
+  profiles:
+    active: ${APP_PROFILE:local}
