@@ -1,15 +1,15 @@
 package com.yo.yoedu_be.service;
 
-import com.yo.yoedu_be.domain.entity.Parent;
-import com.yo.yoedu_be.repository.ParentRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import com.yo.yoedu_be.dto.parent.ParentResponse;
+import com.yo.yoedu_be.dto.parent.ParentUpsertRequest;
 
 import java.util.List;
+import java.util.Optional;
 
-@Service
-@RequiredArgsConstructor
-public class ParentService {
-    private final ParentRepository parentRepository;
-    public List<Parent> findAll(){ return parentRepository.findAll();}
+public interface ParentService {
+    List<ParentResponse> findAll();
+    Optional<ParentResponse> findById(int id);
+    ParentResponse create(ParentUpsertRequest req);
+    ParentResponse update(int id, ParentUpsertRequest req);
+    void deleteById(int id);
 }

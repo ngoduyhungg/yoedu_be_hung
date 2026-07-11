@@ -3,18 +3,21 @@ package com.yo.yoedu_be.domain.entity;
 import com.yo.yoedu_be.domain.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.Data;
 
 import java.math.BigDecimal;
 
 @Data
 @Entity
+@Table(name = "courses")
 public class Course extends AuditableEntity {
-    @Column(name = "source_code", nullable = false, unique = true, length = 20)
-    private String sourceCode;
+    @Column(name = "course_code", nullable = false, unique = true, length = 20)
+    private String courseCode;
+    @Column(length = 100, nullable = false)
+    private String name;
     @Column(length = 500)
     private String description;
-
     @Column(name = "tuition_fee", nullable = false, precision = 12, scale = 2)
     private BigDecimal tuitionFee = BigDecimal.ZERO;
 

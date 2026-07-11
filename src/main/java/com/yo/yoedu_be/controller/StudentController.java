@@ -33,8 +33,13 @@ public class StudentController {
     public ApiResponse<StudentResponse> create(@Valid @RequestBody StudentUpsertRequest req){
         return ApiResponse.success(studentService.create(req));
     }
-    @PostMapping("{id}")
+    @PutMapping("{id}")
     public ApiResponse<StudentResponse> update(@PathVariable int id,@Valid @RequestBody StudentUpsertRequest req){
         return ApiResponse.success(studentService.update(id, req));
+    }
+    @DeleteMapping("{id}")
+    public ApiResponse<Void> delete(@PathVariable int id){
+        studentService.deleteById(id);
+        return ApiResponse.successMessage("Delete successfully!");
     }
 }

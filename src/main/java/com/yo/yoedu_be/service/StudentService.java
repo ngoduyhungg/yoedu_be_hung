@@ -1,6 +1,5 @@
 package com.yo.yoedu_be.service;
 
-
 import com.yo.yoedu_be.domain.entity.Student;
 import com.yo.yoedu_be.dto.student.StudentResponse;
 import com.yo.yoedu_be.dto.student.StudentUpsertRequest;
@@ -17,4 +16,6 @@ public interface StudentService {
     StudentResponse update(int id, StudentUpsertRequest req);
     void deleteById(int id);
     List<StudentResponse> findByStudentCode(String code);
+    Student getStudent(int id);
+    Student getStudentForParent(Integer studentId, Integer parentId);
 }

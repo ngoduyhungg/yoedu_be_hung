@@ -1,5 +1,7 @@
 package com.yo.yoedu_be.service.impl;
 
+import com.yo.yoedu_be.common.exception.BadRequestException;
+import com.yo.yoedu_be.common.exception.NotFoundException;
 import com.yo.yoedu_be.domain.entity.Course;
 import com.yo.yoedu_be.dto.course.CourseResponse;
 import com.yo.yoedu_be.dto.course.CourseUpsertRequest;
@@ -29,6 +31,29 @@ public class CourseServiceImpl implements CourseService {
                 .stream().map(this::toCourseResponse).toList();
     }
     public Optional<CourseResponse> findById(int id){
-        return CourseResponse.findById(id).map(this::toCourseResponse);
+        return courseRepository.findById(id).map(this::toCourseResponse);
+    }
+    public CourseResponse create(CourseUpsertRequest req){
+        Course course = toCourse(req);
+        Course savedCourse = courseRepository.save(course);
+        return toCourseResponse(savedCourse);
+    }
+    public CourseResponse update(int id,CourseUpsertRequest req){
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Course not found"));
+        if (!Boolean.TRUE.equals(course.getIsActive())) {
+            throw new BadRequestException("Course is inactive");
+        }
+        mapper.map(req, course);
+        Course savedCourse = courseRepository.save(course);
+        return toCourseResponse(savedCourse);
+    }
+    public void deleteById(int id) {
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Course not found"));
+        if (!Boolean.TRUE.equals(course.getIsActive())) {
+            throw new BadRequestException("Course is inactive");
+        }
+        courseRepository.deleteById(id);
     }
 }

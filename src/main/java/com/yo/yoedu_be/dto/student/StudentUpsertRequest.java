@@ -7,7 +7,6 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Data
 public class StudentUpsertRequest {
@@ -32,6 +31,4 @@ public class StudentUpsertRequest {
     private BigDecimal latestScore;
     @Size(max = 255)
     private String note;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
 }

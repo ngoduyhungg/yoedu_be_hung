@@ -1,11 +1,15 @@
 package com.yo.yoedu_be.dto.course;
 
+import lombok.Data;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+@Data
 public class CourseResponse {
     private int id;
-    private String sourceCode;
+    private String name;
+    private String courseCode;
     private String description;
     private BigDecimal tuitionFee = BigDecimal.ZERO;
     private Integer totalSessions = 24;
